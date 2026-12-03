@@ -9,7 +9,7 @@ const menu = [
   { href: '/tentang', label: 'Tentang Kami' },
   { href: '/#layanan', label: 'Layanan' },
   { href: '/produk', label: 'Produk' },
-  { href: '/#proyek', label: 'Proyek' },
+  { href: '/brand', label: 'Brand' },
   { href: '/#kontak', label: 'Kontak' },
 ]
 
@@ -39,11 +39,11 @@ export function Footer() {
               />
               <span>
                 <strong>{companyInfo.name}</strong>
-                <small>Electrical Contractor & Supplier</small>
+                <small>Industrial Supply & Service</small>
               </span>
             </Link>
             <p className="site-footer-copy">
-              Panel listrik, instalasi, maintenance, dan perlengkapan elektrikal untuk kebutuhan industri dan komersial.
+              MRO, alat safety, perkakas, alat ukur, AC, dan peralatan rumah tangga untuk kebutuhan industri, bisnis, dan rumah.
             </p>
             <p className="site-footer-nib">NIB 2509260027047</p>
           </div>

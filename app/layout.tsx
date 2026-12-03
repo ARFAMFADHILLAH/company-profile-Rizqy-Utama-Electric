@@ -16,8 +16,8 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Rizqy Utama Electric - Panel, Instalasi & Alat Listrik',
-  description: 'Kontraktor panel listrik, instalasi, maintenance, dan supplier alat listrik untuk kebutuhan industri dan komersial di Jakarta dan Bekasi.',
+  title: 'Rizqy Utama Electric - Industrial Supply & Servis',
+  description: 'Toko online industrial supply untuk MRO, alat safety, perkakas, alat ukur, AC, dan peralatan rumah tangga di Jakarta dan Bekasi.',
   icons: {
     icon: '/logo/circle-logo-rizqyutama.png',
     shortcut: '/logo/circle-logo-rizqyutama.png',

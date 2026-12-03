@@ -34,6 +34,8 @@ export function BrandMarquee({ brands, title, visible = false }: BrandMarqueePro
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  width={160}
+                  height={56}
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}

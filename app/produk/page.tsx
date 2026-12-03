@@ -3,9 +3,9 @@
 import React, { useState } from 'react'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { companyInfo } from '@/app/data'
+import { getBrandLogo } from '@/app/lib/brands'
 import {
   SectionTitle,
-  BrandPartner,
   Header,
   Footer,
   FloatingWhatsApp,
@@ -113,13 +113,9 @@ export default function ProdukPage() {
       </nav>
 
       {/* Hero Produk */}
-      <section id="produk-hero" style={{ background: 'var(--surface)', paddingTop: '160px', paddingBottom: '56px' }}>
+      <section id="produk-hero" style={{ background: 'var(--white)', paddingTop: '160px', paddingBottom: '56px' }}>
         <div className="container-main">
           <div style={{ maxWidth: '720px' }}>
-            <span className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', marginBottom: '16px' }}>
-              <span className="w-4 h-4">🏷️</span>
-              Kategori Produk
-            </span>
             <h1 style={{
               fontFamily: 'var(--font-inter), system-ui, sans-serif',
               fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
@@ -131,7 +127,7 @@ export default function ProdukPage() {
               Kategori Produk
             </h1>
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px' }}>
-              Distributor resmi brand global ternama untuk kebutuhan industri, komersial, dan residensial. Pilih kategori untuk melihat produk & merk yang tersedia.
+              Produk dari brand untuk kebutuhan industri, komersial, dan residensial. Pilih kategori untuk melihat produk dan merek yang tersedia.
             </p>
           </div>
         </div>
@@ -143,15 +139,12 @@ export default function ProdukPage() {
           key={cat.slug}
           id={cat.slug}
           className="section-py"
-          style={{ background: catIdx % 2 === 0 ? 'var(--white)' : 'var(--surface)' }}
+          style={{ background: 'var(--white)' }}
         >
           <div className="container-main">
             {/* Category Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '32px' }}>
               <div>
-                <span className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', marginBottom: '8px' }}>
-                  {cat.title.toUpperCase()}
-                </span>
                 <h2 style={{
                   fontFamily: 'var(--font-inter), system-ui, sans-serif',
                   fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
@@ -161,17 +154,6 @@ export default function ProdukPage() {
                 }}>
                   {cat.title}
                 </h2>
-              </div>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: 'fit-content' }}>
-                  <MessageCircle className="w-4 h-4" />
-                  Tanya via WhatsApp
-                  <ArrowRight className="w-4 h-4" strokeWidth={2} />
-                </a>
-                <a href="#marketplace" className="btn-outline-navy" style={{ width: 'fit-content' }}>
-                  Lihat di Marketplace
-                  <ArrowRight className="w-4 h-4" strokeWidth={2} />
-                </a>
               </div>
             </div>
 
@@ -183,21 +165,35 @@ export default function ProdukPage() {
             {/* Brand Logos for this category */}
             <div style={{ marginBottom: '32px' }}>
               <h3 style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--navy)', marginBottom: '16px', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>
-                Merk Tersedia
+                Merek Tersedia
               </h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
-                {cat.brands.map((brand, idx) => (
-                  <div key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: '#fff', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', height: '48px' }}>
-                    <img src={`/brands/${brand.toLowerCase().replace(/\s+/g, '-')}.webp`} alt={brand} style={{ height: '28px', width: 'auto', objectFit: 'contain' }} onError={(e) => { e.currentTarget.style.display = 'none' }} />
-                    <span style={{ fontWeight: 600, color: 'var(--navy)', fontSize: '0.875rem', whiteSpace: 'nowrap' }}>{brand}</span>
-                  </div>
-                ))}
+                {cat.brands.map((brand, idx) => {
+                  const logo = getBrandLogo(brand)
+
+                  return (
+                    <div key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: '#fff', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', height: '48px' }}>
+                      {logo ? (
+                        <img
+                          src={logo}
+                          alt=""
+                          width={96}
+                          height={28}
+                          style={{ height: '28px', width: 'auto', objectFit: 'contain' }}
+                          loading="lazy"
+                          onError={(e) => { e.currentTarget.style.display = 'none' }}
+                        />
+                      ) : null}
+                      <span style={{ fontWeight: 600, color: 'var(--navy)', fontSize: '0.875rem', whiteSpace: 'nowrap' }}>{brand}</span>
+                    </div>
+                  )
+                })}
               </div>
             </div>
 
             {/* CTA Buttons */}
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <div className="product-category-actions">
+              <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ color: '#fff' }}>
                 <MessageCircle className="w-4 h-4" />
                 Tanya via WhatsApp
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -208,25 +204,13 @@ export default function ProdukPage() {
         </section>
       ))}
 
-      {/* Brand Partner Section */}
-      <section id="brand" className="section-py" style={{ background: 'var(--white)' }}>
-        <div className="container-main">
-          <SectionTitle
-            eyebrow="MERK TERPERCAYA"
-            title="Brand Partner Resmi Global"
-            subtitle="Kami menyediakan produk asli dan bergaransi resmi dari brand ternama dunia untuk memastikan keandalan sistem Anda."
-          />
-          <BrandPartner />
-        </div>
-      </section>
-
       {/* Marketplace Section */}
-      <section id="marketplace" className="section-py" style={{ background: 'var(--surface)' }}>
+      <section id="marketplace" className="section-py" style={{ background: 'var(--white)' }}>
         <div className="container-main">
           <SectionTitle
             eyebrow="BELANJA DI MARKETPLACE RESMI"
             title="Transaksi Aman di Platform Favorit Anda"
-            subtitle="Semua produk tersedia di toko resmi kami di 4 marketplace terbesar Indonesia. Transaksi aman, garansi resmi, pengiriman cepat."
+            subtitle="Produk tersedia di toko resmi kami di empat marketplace. Transaksi mengikuti ketentuan masing-masing platform."
           />
           <MarketplaceSection />
         </div>
@@ -239,7 +223,7 @@ export default function ProdukPage() {
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.125rem', marginBottom: '32px', maxWidth: '480px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.6 }}>
             Tim kami siap membantu via WhatsApp. Balasan cepat, gratis konsultasi awal.
           </p>
-          <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ background: 'var(--whatsapp)', color: '#fff', fontSize: '1rem', padding: '14px 32px' }}>
+          <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-accent" style={{ fontSize: '1rem', padding: '14px 32px', color: '#fff', gap: '8px' }}>
             <MessageCircle className="w-5 h-5" />
             Chat WhatsApp Sekarang
           </a>

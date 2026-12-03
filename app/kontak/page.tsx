@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ArrowRight, MapPin, Phone, Mail, Clock, MessageCircle, BadgeCheck, Building2, Factory, Users, Heart, Target } from 'lucide-react'
+import { ArrowRight, MapPin, Phone, Mail, Clock, MessageCircle, FileText, ShieldCheck, Store, Truck, Wrench } from 'lucide-react'
 import { companyInfo, marketplaces } from '@/app/data'
 import {
   ImageSlot,
@@ -47,10 +47,10 @@ export default function KontakPage() {
               color: 'var(--navy)',
               marginBottom: '16px',
             }}>
-              Mari Wujudkan Proyek Anda
+              Ada produk atau servis yang dicari?
             </h1>
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px', marginBottom: '32px' }}>
-              Tim ahli kami siap membantu kebutuhan panel maker, instalasi listrik, AC, pompa, water heater, alat safety, hingga kalibrasi alat ukur. Isi formulir di bawah, kami akan menghubungi Anda dalam 1×24 jam.
+              Tim kami siap membantu kebutuhan produk industri, alat ukur, AC, pompa air, water heater, alat safety, dan peralatan rumah tangga. Isi formulir, kami akan menghubungi Anda melalui kontak yang dicantumkan.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
               <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ background: 'var(--whatsapp)', color: '#fff' }}>
@@ -72,9 +72,9 @@ export default function KontakPage() {
             <div style={{ position: 'relative', borderRadius: 'var(--radius-lg)', overflow: 'hidden', minHeight: '280px' }}>
               <ImageSlot
                 src="/images/cta-banner.jpg"
-                label="Foto: teknisi di lokasi proyek"
+                label="Foto: produk atau toko"
                 aspectRatio="16/9"
-                alt="Tim teknisi Rizqy Utama Electric di lokasi proyek"
+                alt="Produk Rizqy Utama Electric"
                 className="w-full h-full"
               />
             </div>
@@ -83,15 +83,15 @@ export default function KontakPage() {
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div className="section-eyebrow">HUBUNGI KAMI</div>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.2, marginBottom: '12px' }}>
-                Mari Wujudkan Proyek Anda
+                Hubungi tim kami
               </h2>
               <p style={{ fontSize: '0.9375rem', color: 'var(--body)', lineHeight: 1.65, marginBottom: '24px' }}>
-                Tim ahli kami siap membantu kebutuhan panel maker, instalasi listrik, AC, pompa, water heater, alat safety, hingga kalibrasi alat ukur. Isi formulir di bawah, kami akan menghubungi Anda dalam 1×24 jam.
+                Ceritakan produk atau servis yang Anda cari. Kami akan membantu mengecek ketersediaan dan informasi yang diperlukan.
               </p>
 
               {formStatus === 'success' && (
                 <div style={{ background: '#DCFCE7', border: '1px solid #86EFAC', color: '#166534', padding: '16px', borderRadius: 'var(--radius)', marginBottom: '24px', fontSize: '0.875rem' }}>
-                  Pesan Anda telah terkirim. Tim kami akan menghubungi Anda segera via WhatsApp/Email.
+                  Form ini belum terhubung ke pengiriman. Silakan lanjutkan lewat WhatsApp atau email di bawah.
                 </div>
               )}
 
@@ -116,7 +116,7 @@ export default function KontakPage() {
                 </div>
                 <div>
                   <label htmlFor="kebutuhan" className="form-label">Kebutuhan Anda</label>
-                  <textarea id="kebutuhan" name="kebutuhan" className="form-textarea" rows={5} placeholder="Jelaskan kebutuhan proyek, lokasi, timeline, atau pertanyaan teknis..." required aria-required="true"></textarea>
+                  <textarea id="kebutuhan" name="kebutuhan" className="form-textarea" rows={5} placeholder="Jelaskan produk atau servis yang Anda cari..." required aria-required="true"></textarea>
                 </div>
                 <button type="submit" className="btn-primary" disabled={formStatus === 'submitting'} style={{ width: 'fit-content' }}>
                   <span className="w-4 h-4">💬</span>
@@ -144,7 +144,7 @@ export default function KontakPage() {
           {/* Contact Cards + Map */}
           <div className="grid-1-2" style={{ gap: '24px', marginTop: '3rem' }}>
             <div style={{ padding: '24px', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', background: '#fff' }}>
-              <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '16px' }}>Lokasi Workshop</div>
+              <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '16px' }}>Lokasi Kami</div>
               <div className="contact-card">
                 <MapPin className="contact-icon" />
                 <div className="contact-text">
@@ -182,7 +182,7 @@ export default function KontakPage() {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Lokasi Workshop Jakarta - Rizqy Utama Electric"
+                  title="Lokasi Jakarta - Rizqy Utama Electric"
                 />
               </div>
             </div>
@@ -195,17 +195,17 @@ export default function KontakPage() {
         <div className="container-main">
           <SectionTitle
             eyebrow="INFORMASI TAMBAHAN"
-            title="Layanan & Dukungan Penuh"
-            subtitle="Kami hadir untuk mendukung kebutuhan elektrikal Anda dari awal hingga selesai."
+            title="Bantuan produk dan servis"
+            subtitle="Kami membantu kebutuhan produk, penawaran, garansi, dan servis untuk produk yang tersedia."
           />
           <div className="grid-1-2-3" style={{ marginTop: '48px' }}>
             {[
-              { icon: BadgeCheck, title: 'Konsultasi Gratis', desc: 'Diskusi kebutuhan proyek tanpa biaya. Survey lokasi & analisis beban listrik.' },
-              { icon: Building2, title: 'Desain & Engineering', desc: 'SLD, layout panel, perhitungan beban, seleksi peralatan sesuai standar PUIL/IEC.' },
-              { icon: Factory, title: 'Instalasi & Commissioning', desc: 'Pemasangan panel, kabel, grounding, lightning protection hingga uji fungsi.' },
-              { icon: Users, title: 'Maintenance Berkala', desc: 'Perawatan preventif, audit termografi, kalibrasi alat ukur, sertifikasi panel.' },
-              { icon: Heart, title: 'After Sales Support', desc: 'Garansi resmi, spare parts ready, tim teknisi darurat 24/7 untuk emergency.' },
-              { icon: Target, title: 'Kalibrasi & Sertifikasi', desc: 'Kalibrasi alat ukur rutin, sertifikasi KAN, laporan lengkap untuk audit.' },
+              { icon: MessageCircle, title: 'Konsultasi Produk', desc: 'Diskusi kebutuhan produk dan bantuan pemilihan jenis yang sesuai.' },
+              { icon: Store, title: 'Pembelian via Marketplace', desc: 'Toko resmi tersedia di Tokopedia, Shopee, TikTok Shop, dan Blibli.' },
+              { icon: FileText, title: 'Penawaran Harga', desc: 'Kirim daftar kebutuhan untuk mendapatkan informasi harga dan ketersediaan.' },
+              { icon: ShieldCheck, title: 'Informasi Garansi', desc: 'Tanyakan masa dan ketentuan garansi untuk produk yang Anda pilih.' },
+              { icon: Wrench, title: 'Servis Produk', desc: 'Tanyakan jenis servis dan ketersediaan suku cadang untuk produk Anda.' },
+              { icon: Truck, title: 'Bantuan Pesanan', desc: 'Bantuan untuk pertanyaan seputar pesanan dan pengiriman.' },
             ].map((item, idx) => (
               <div key={idx} style={{ padding: '24px', background: '#fff', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', transition: 'box-shadow .2s, border-color .2s, transform .2s', display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--orange)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>

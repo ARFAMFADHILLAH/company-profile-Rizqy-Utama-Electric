@@ -1,75 +1,84 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { MessageCircle, Home, Award, Building2, Wrench, Package, PhoneCall } from 'lucide-react'
 import { companyInfo } from '@/app/data'
 
 const navItems = [
-  { href: '/#beranda', label: 'Beranda' },
-  { href: '/#tentang', label: 'Tentang' },
-  { href: '/#layanan', label: 'Layanan' },
-  { href: '/produk', label: 'Produk' },
-  { href: '/#proyek', label: 'Proyek' },
-  { href: '/#kontak', label: 'Kontak' },
+  { href: '/#beranda', label: 'Beranda', icon: Home },
+  { href: '/#brand', label: 'Brand', icon: Award },
+  { href: '/#tentang', label: 'Tentang', icon: Building2 },
+  { href: '/#layanan', label: 'Layanan', icon: Wrench },
+  { href: '/produk', label: 'Produk', icon: Package },
+  { href: '/#kontak', label: 'Kontak', icon: PhoneCall },
 ]
 
 export function Header() {
-  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  const closeMenu = () => setOpen(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header className={`site-header${open ? ' is-open' : ''}`}>
-      <div className="container-main site-header-inner">
-        <Link href="/#beranda" className="site-brand" aria-label={companyInfo.name} onClick={closeMenu}>
-          <Image
-            src="/logo/circle-logo-rizqyutama.png"
-            width={46}
-            height={46}
-            alt=""
-            className="site-brand-logo"
-            priority
-          />
-          <span className="site-brand-text">
-            <span className="site-brand-name">{companyInfo.name}</span>
-            <span className="site-brand-tag">Electrical Contractor & Supplier</span>
-          </span>
-        </Link>
-
-        <nav className="site-nav" aria-label="Navigasi utama">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="site-nav-link">
-              {item.label}
+    <>
+      <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+        <div className="navbar-wrap">
+          <div className="container-main navbar navbar-pill">
+            <Link href="/#beranda" className="brand" aria-label={companyInfo.name}>
+              <Image
+                src="/logo/circle-logo-rizqyutama.png"
+                width={52}
+                height={52}
+                alt=""
+                className="brand-logo"
+                priority
+              />
+              <div className="brand-text">
+                <span className="brand-name">{companyInfo.name}</span>
+                <span className="brand-tag">Industrial Supply & Service</span>
+              </div>
             </Link>
-          ))}
-        </nav>
 
-        <a href="/#minta-dihubungi" className="site-header-cta">Minta Penawaran</a>
+            <nav className="nav-links" aria-label="Navigasi utama">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href} className="nav-link">
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
 
-        <button
-          type="button"
-          className="site-menu-button"
-          aria-expanded={open}
-          aria-controls="site-mobile-menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Tutup' : 'Menu'}
-        </button>
-      </div>
+            <div className="nav-actions">
+              <a
+                href={companyInfo.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary btn-sm nav-wa"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
-      {open && (
-        <nav id="site-mobile-menu" className="site-mobile-nav" aria-label="Navigasi mobile">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="site-mobile-link" onClick={closeMenu}>
-              {item.label}
+      <nav className="mobile-bottom-nav" aria-label="Navigasi mobile">
+        {navItems.map((item) => {
+          const Icon = item.icon
+          return (
+            <Link key={item.href} href={item.href} className="mobile-bottom-link">
+              <Icon className="w-5 h-5" aria-hidden="true" />
+              <span>{item.label}</span>
             </Link>
-          ))}
-          <a href="/#minta-dihubungi" className="site-mobile-cta" onClick={closeMenu}>
-            Minta Penawaran
-          </a>
-        </nav>
-      )}
-    </header>
+          )
+        })}
+      </nav>
+    </>
   )
 }

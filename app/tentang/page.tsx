@@ -1,16 +1,15 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, ArrowRight, Award, BadgeCheck, Building2, Factory, Users, Heart, Target } from 'lucide-react'
+import Image from 'next/image'
+import { Award, BadgeCheck, Heart, Store, Target, Wrench } from 'lucide-react'
 import { companyInfo } from '@/app/data'
 import {
-  ImageSlot,
   SectionTitle,
   Header,
   Footer,
   FloatingWhatsApp,
   KeunggulanGrid,
-  StatsStrip,
 } from '@/components/ui'
 
 export default function TentangPage() {
@@ -20,7 +19,7 @@ export default function TentangPage() {
 
       {/* Hero Tentang */}
       <section id="tentang-hero" style={{
-        background: 'var(--surface)',
+        background: 'var(--white)',
         paddingTop: '160px',
         paddingBottom: '96px',
       }}>
@@ -38,10 +37,10 @@ export default function TentangPage() {
               color: 'var(--navy)',
               marginBottom: '24px',
             }}>
-              Solusi Elektrikal Terintegrasi<br />Sejak 2019
+              Toko industrial supply sejak 2019
             </h1>
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px', marginBottom: '32px' }}>
-              Berdiri sejak September 2019, <strong style={{ color: 'var(--navy)' }}>{companyInfo.name}</strong> hadir sebagai mitra terpercaya untuk sistem kelistrikan yang aman, efisien, dan berstandar tinggi untuk gedung komersial maupun fasilitas industri di seluruh Indonesia.
+              Berdiri sejak September 2019, <strong style={{ color: 'var(--navy)' }}>{companyInfo.name}</strong> menjual produk MRO, alat safety, perkakas, alat ukur, AC, dan peralatan rumah tangga untuk pelanggan di Jakarta, Bekasi, dan seluruh Indonesia.
             </p>
           </div>
         </div>
@@ -52,27 +51,25 @@ export default function TentangPage() {
         <div className="container-main">
           <SectionTitle
             eyebrow="PROFIL PERUSAHAAN"
-            title="Kami Menyediakan Solusi Elektrikal End-to-End"
-            subtitle="Dari desain sistem hingga commissioning dan maintenance berkala — kami menangani seluruh siklus hidup instalasi elektrikal Anda."
+            title="Produk industri dan alat listrik dalam satu toko"
+            subtitle="Kami menyediakan produk untuk kebutuhan operasional dan perawatan, serta layanan servis untuk produk yang tersedia."
           />
           <div className="grid-1-2" style={{ marginTop: '48px', gap: '48px' }}>
             <div>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '16px' }}>
-                Kami menyediakan layanan komprehensif mulai dari penyediaan alat teknik berkualitas, perakitan panel listrik custom, hingga jasa instalasi dan perawatan berkala dengan standar keamanan tertinggi.
-              </p>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '16px' }}>
-                Dengan pengalaman lebih dari 5 tahun melayani berbagai sektor industri, kami memahami tantangan unik setiap proyek dan menawarkan solusi yang disesuaikan dengan kebutuhan spesifik setiap klien.
+                Kami menyediakan produk MRO, alat keselamatan dan K3, perkakas tangan dan listrik, alat kebersihan, alat ukur dan analisa listrik, AC, pompa air, water heater, hingga peralatan rumah tangga.
               </p>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '24px' }}>
-                Kami berkomitmen pada keamanan, kualitas, dan kepuasan pelanggan — didukung tim teknis bersertifikat dan produk original bergaransi resmi.
+                Pelanggan dapat membeli melalui marketplace resmi atau menghubungi tim kami untuk penawaran. Kami juga melayani servis produk sesuai jenis dan ketersediaan suku cadang.
               </p>
             </div>
             <div>
-              <ImageSlot
-                src="/images/tentang-workshop.jpg"
-                label="Foto: tim teknisi di workshop"
-                aspectRatio="4/3"
-                alt="Tim teknisi Rizqy Utama Electric di workshop"
+              <Image
+                src="/logo/logo-rizqyutama-with-slogan.jpeg"
+                alt="Rizqy Utama Electric"
+                width={480}
+                height={360}
+                className="home-about-image"
               />
             </div>
           </div>
@@ -80,21 +77,21 @@ export default function TentangPage() {
       </section>
 
       {/* Sejarah & Legalitas */}
-      <section className="section-py" style={{ background: 'var(--surface)' }}>
+      <section className="section-py" style={{ background: 'var(--white)' }}>
         <div className="container-main">
           <SectionTitle
             eyebrow="SEJARAH & LEGALITAS"
             title="Perjalanan Kami Sejak 2019"
-            subtitle="Berkembang dari workshop kecil menjadi mitra terpercaya ribuan perusahaan di Indonesia."
+            subtitle="Berkembang dari toko alat ukur menjadi penyedia produk industri dan rumah tangga."
           />
           <div className="grid-1-2 tentang-block">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {[
-                { year: '2019', title: 'Pendirian Perusahaan', desc: 'Rizqy Utama Electric didirikan di Jakarta dengan fokus pada suplai alat ukur listrik dan komponen panel.' },
-                { year: '2020', title: 'Ekspansi Produk & Layanan', desc: 'Menambah kategori AC, Pompa Air, Water Heater, Alat Safety, dan Material Elektrikal. Mulai melayani instalasi listrik industri.' },
-                { year: '2021', title: 'Resmi Menjadi Distributor', desc: 'Mendapatkan status distributor resmi 9 brand Alat Ukur ternama (Sanwa, Hioki, SEW, Lutron, Hozan, Goot, Appa, Sanfix, Owon).' },
-                { year: '2022', title: 'Buka Workshop Bekasi', desc: 'Memperluas kapasitas produksi dengan membuka workshop kedua di Bekasi untuk melayani area Jabodetabek timur.' },
-                { year: '2023-2024', title: 'Ekspansi Marketplace & Brand', desc: 'Resmi hadir di 4 marketplace besar (Tokopedia, Shopee, TikTok Shop, Blibli). Menambah 20+ brand partner untuk kategori AC, Pompa, Safety, Elektrikal.' },
+                { year: '2019', title: 'Pendirian Perusahaan', desc: 'Rizqy Utama Electric didirikan di Jakarta dengan fokus pada suplai alat ukur listrik.' },
+                { year: '2020', title: 'Ekspansi Produk', desc: 'Menambah kategori AC, pompa air, water heater, alat safety, dan material elektrikal.' },
+                { year: '2021', title: 'Distributor Alat Ukur', desc: 'Menjadi distributor 9 brand alat ukur: Sanwa, Hioki, SEW, Lutron, Hozan, Goot, Appa, Sanfix, dan Owon.' },
+                { year: '2022', title: 'Lokasi Bekasi', desc: 'Membuka lokasi kedua di Bekasi untuk melayani area Jabodetabek timur.' },
+                { year: '2023-2024', title: 'Ekspansi Marketplace & Brand', desc: 'Hadir di Tokopedia, Shopee, TikTok Shop, dan Blibli. Menambah brand untuk kategori AC, pompa, safety, dan elektrikal.' },
               ].map((item, idx) => (
                 <div key={idx} className="timeline-item">
                   <div className="timeline-year-col">
@@ -110,10 +107,10 @@ export default function TentangPage() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {[
-                { icon: BadgeCheck, title: 'NIB & SIUP Terdaftar Resmi', desc: 'NIB: 2509260027047. Terdaftar resmi di Kementerian Hukum & HAM serta Kementerian Perindustrian.' },
-                { icon: Award, title: 'Tenaga Teknis Bersertifikat', desc: 'K3 Umum, K3 Listrik, Ahli K3 Umum, Sertifikasi Kompetensi Teknis.' },
-                { icon: Building2, title: 'Standar PUIL 2020 & IEC 61439', desc: 'Desain & perakitan panel mengacu standar PLN, IEC 61439, SNI.' },
-                { icon: Factory, title: 'Garansi Resmi & After Sales', desc: 'Garansi resmi pabrik untuk semua produk. Layanan after sales & kalibrasi berkala.' },
+                { icon: BadgeCheck, title: 'NIB & SIUP Terdaftar Resmi', desc: <>NIB: <strong style={{ color: 'var(--navy)', fontWeight: 'bold' }}>2509260027047</strong>. Terdaftar resmi di Kementerian Hukum & HAM serta Kementerian Perindustrian.</> },
+                { icon: Store, title: 'Toko di Marketplace', desc: 'Toko resmi tersedia di Tokopedia, Shopee, TikTok Shop, dan Blibli.' },
+                { icon: Wrench, title: 'Layanan Servis Produk', desc: 'Tanyakan jenis servis dan ketersediaan suku cadang untuk produk yang Anda pilih.' },
+                { icon: Award, title: 'Informasi Garansi', desc: 'Masa dan ketentuan garansi mengikuti kebijakan masing-masing merek.' },
               ].map((item, idx) => (
                 <div key={idx} className="info-card">
                   <item.icon className="w-5 h-5 text-navy flex-shrink-0 mt-0.5" />
@@ -137,33 +134,32 @@ export default function TentangPage() {
             subtitle="Prinsip yang memandu setiap keputusan dan tindakan kami sehari-hari."
           />
           <div className="grid-1-2" style={{ marginTop: '48px', gap: '48px' }}>
-            <div style={{ padding: '32px', background: 'var(--surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
+            <div style={{ padding: '32px', background: 'var(--navy)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
                 <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--orange)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Target className="w-6 h-6" style={{ color: '#fff' }} />
                 </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy)', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>Visi</h3>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>Visi</h3>
               </div>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)' }}>
-                Menjadi penyedia solusi elektrikal terdepan di Indonesia yang dipercaya untuk keamanan, efisiensi, dan keberlanjutan setiap proyek.
+              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.9)' }}>
+                Menjadi toko industrial supply yang mudah diakses untuk kebutuhan industri, bisnis, dan rumah di Indonesia.
               </p>
             </div>
-            <div style={{ padding: '32px', background: 'var(--surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
+            <div style={{ padding: '32px', background: 'var(--navy)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--orange)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Heart className="w-6 h-6" style={{ color: '#fff' }} />
                 </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy)', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>Misi</h3>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>Misi</h3>
               </div>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingLeft: '20px', listStyleType: 'disc' }}>
                 {[
-                  'Menyediakan produk elektrikal berkualitas tinggi bergaransi resmi dari brand ternama dunia.',
-                  'Menghadirkan layanan instalasi & maintenance elektrikal dengan standar keselamatan tertinggi.',
-                  'Memberikan edukasi teknis & dukungan penuh kepada klien untuk efisiensi operasional jangka panjang.',
-                  'Membangun kemitraan jangka panjang berbasis kepercayaan, transparansi, & nilai tambah bersama.',
+                  'Menyediakan produk industri, alat ukur, safety, dan peralatan rumah tangga dari merek yang tersedia.',
+                  'Membantu pelanggan memilih produk sesuai kebutuhan dan penggunaan.',
+                  'Memberikan informasi produk, garansi, dan layanan servis yang jelas.',
+                  'Membangun kemitraan jangka panjang berbasis kepercayaan dan transparansi.',
                 ].map((item, idx) => (
-                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'var(--body)', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                    <span style={{ flexShrink: 0, width: '6px', height: '6px', borderRadius: '50%', background: 'var(--orange)', marginTop: '6px' }} />
+                  <li key={idx} style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.875rem', lineHeight: 1.6 }}>
                     {item}
                   </li>
                 ))}
@@ -179,10 +175,11 @@ export default function TentangPage() {
           <SectionTitle
             eyebrow="KEUNGGULAN"
             title="Mengapa Memilih Rizqy Utama Electric?"
-            subtitle="Komitmen kami untuk memberikan solusi elektrikal terbaik dengan produk original, layanan profesional, dan dukungan teknis penuh."
+            subtitle="Produk untuk kebutuhan industri dan rumah, dengan informasi garansi dan layanan servis yang jelas."
           />
-          <KeunggulanGrid />
-          <StatsStrip />
+          <div style={{ marginTop: '32px' }}>
+            <KeunggulanGrid />
+          </div>
         </div>
       </section>
 

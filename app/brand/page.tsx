@@ -34,7 +34,7 @@ export default function BrandPage() {
               }}
             >
               <span className="w-4 h-4">🏷️</span>
-              MERK TERPERCAYA
+              BRAND KAMI
             </span>
             <h1
               style={{
@@ -46,7 +46,7 @@ export default function BrandPage() {
                 marginBottom: '16px',
               }}
             >
-              Brand Partner Resmi Global
+              Merek untuk kebutuhan industri dan rumah
             </h1>
             <p
               style={{
@@ -57,7 +57,7 @@ export default function BrandPage() {
                 marginBottom: '24px',
               }}
             >
-              Kami menyediakan produk asli dan bergaransi resmi dari brand ternama dunia untuk memastikan keandalan sistem Anda. Lebih dari 30 brand partner dalam berbagai kategori produk.
+              Kami menyediakan produk dari merek yang tersedia untuk kebutuhan industri, bisnis, dan rumah. Pilih kategori untuk melihat merek yang kami sediakan.
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function BrandPage() {
                   marginBottom: '8px',
                 }}
               >
-                9 Brand Ternama Alat Ukur Presisi
+                9 Merek Alat Ukur Listrik
               </h2>
               <p
                 style={{
@@ -112,11 +112,11 @@ export default function BrandPage() {
                   marginTop: '8px',
                 }}
               >
-                Distributor resmi 9 brand alat ukur listrik ternama dunia. Semua produk asli, bergaransi resmi, dan siap dikirim ke seluruh Indonesia.
+                Sembilan merek alat ukur listrik yang tersedia di Rizqy Utama Electric.
               </p>
             </div>
-            <a href="#kontak" className="btn-text">
-              Lihat Semua Brand
+            <a href="/produk" className="btn-text">
+              Lihat kategori produk
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </a>
           </div>
@@ -137,7 +137,7 @@ export default function BrandPage() {
                 WebkitOverflowScrolling: 'touch',
               }}
             >
-              {alatUkurCategory && [...alatUkurCategory.brands, ...alatUkurCategory.brands].map((brand, idx) => (
+              {alatUkurCategory && alatUkurCategory.brands.map((brand, idx) => (
                 <div
                   key={`${brand.name}-${idx}`}
                   style={{
@@ -152,7 +152,9 @@ export default function BrandPage() {
                     <img
                       src={brand.logo}
                       alt={brand.name}
-                      style={{ maxHeight: '56px', maxWidth: '100%', objectFit: 'contain' }}
+                      width={160}
+                      height={56}
+                      style={{ width: 'auto', height: '56px', maxWidth: '100%', objectFit: 'contain' }}
                       onError={(e) => {
                         e.currentTarget.style.display = 'none'
                       }}

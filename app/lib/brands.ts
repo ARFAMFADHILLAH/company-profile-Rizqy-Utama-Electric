@@ -180,3 +180,11 @@ export function getCategoryById(id: string) {
 }
 
 export const allBrands = brandCategories.flatMap(c => c.brands)
+
+const brandLogos = new Map(
+  allBrands.map(brand => [brand.name.trim().toLowerCase(), brand.logo])
+)
+
+export function getBrandLogo(name: string) {
+  return brandLogos.get(name.trim().toLowerCase())
+}

@@ -3,7 +3,7 @@ import { CONTACT, WHATSAPP_URL } from '@/lib/contact'
 
 export const companyInfo = {
   name: 'Rizqy Utama Electric',
-  tagline: 'Panel listrik, instalasi, dan perlengkapan industri.',
+  tagline: 'Industrial supply, alat ukur, dan perlengkapan listrik.',
   phone: CONTACT.phoneDisplay,
   whatsappUrl: WHATSAPP_URL,
   email: CONTACT.email,
@@ -25,24 +25,24 @@ export const companyInfo = {
 
 export const services = [
   {
-    title: 'Panel Maker',
-    description: 'Perakitan panel MDB, LVMDP, sub-distribution, dan capacitor bank sesuai gambar kerja dan standar IEC.',
-    icon: 'Cpu'
-  },
-  {
-    title: 'Instalasi Listrik',
-    description: 'Pemasangan instalasi tenaga dan penerangan untuk gedung komersial, pabrik, dan fasilitas umum.',
-    icon: 'Zap'
-  },
-  {
-    title: 'Maintenance & Troubleshooting',
-    description: 'Perawatan berkala, pencarian gangguan, dan audit kelayakan instalasi listrik.',
-    icon: 'Wrench'
-  },
-  {
-    title: 'Supplier Alat Listrik',
-    description: 'Pengadaan alat ukur, material elektrikal, AC, pompa, water heater, dan alat safety dari merek yang tersedia.',
+    title: 'Pengadaan Produk Industri',
+    description: 'Produk MRO, alat safety dan K3, perkakas tangan dan listrik, serta alat kebersihan untuk kebutuhan operasional.',
     icon: 'Package'
+  },
+  {
+    title: 'Alat Ukur & Analisa Listrik',
+    description: 'Multimeter, clamp meter, insulation tester, earth tester, dan alat ukur presisi untuk pengecekan kelistrikan.',
+    icon: 'Activity'
+  },
+  {
+    title: 'AC & Peralatan Rumah Tangga',
+    description: 'AC, pompa air, water heater, dan peralatan rumah tangga dari merek yang tersedia.',
+    icon: 'Wind'
+  },
+  {
+    title: 'Servis Produk',
+    description: 'Layanan servis untuk produk yang tersedia. Hubungi kami untuk memeriksa jenis servis dan ketersediaan suku cadang.',
+    icon: 'Wrench'
   }
 ]
 
@@ -50,7 +50,7 @@ export const categories = [
   {
     slug: 'ac',
     title: 'Air Conditioner',
-    description: 'Pengadaan & instalasi AC Split, Cassette, Standing Floor, hingga VRV untuk gedung & industri.',
+    description: 'AC Split, Cassette, Standing Floor, dan VRV untuk kebutuhan rumah, kantor, dan industri.',
     icon: 'Wind',
     image: '/images/produk/ac.jpg'
   },
@@ -85,7 +85,7 @@ export const categories = [
   {
     slug: 'material-elektrikal',
     title: 'Material Elektrikal',
-    description: 'Kabel (NYM, NYY, NYYHY), MCB, MCCB, Contactor, Trafo, Box Panel, dan aksesoris instalasi lengkap.',
+    description: 'Kabel (NYM, NYY, NYYHY), MCB, MCCB, contactor, trafo, box panel, dan aksesoris kelistrikan.',
     icon: 'Layers',
     image: '/images/produk/material-elektrikal.jpg'
   }
