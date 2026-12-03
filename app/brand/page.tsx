@@ -2,85 +2,14 @@
 
 import React, { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import {
-  Header,
-  Footer,
-  FloatingWhatsApp,
-} from '@/components/ui'
-
-const otherCategories = [
-  {
-    id: 'ac',
-    title: 'Air Conditioner',
-    gridCols: 'lg:grid-cols-6',
-    brands: [
-      { name: 'Daikin', logo: '/brands/daikin.webp' },
-      { name: 'Panasonic', logo: '/brands/panasonic-ac.webp' },
-      { name: 'Mitsubishi Electric', logo: '/brands/mitsubishi-electric-ac.webp' },
-      { name: 'LG', logo: '/brands/lg-ac.webp' },
-      { name: 'Sharp', logo: '/brands/sharp-ac.webp' },
-      { name: 'Gree', logo: '/brands/gree.webp' },
-    ],
-  },
-  {
-    id: 'pompa',
-    title: 'Pompa Air',
-    gridCols: 'lg:grid-cols-5',
-    brands: [
-      { name: 'Grundfos', logo: '/brands/grundfos.webp' },
-      { name: 'Ebara', logo: '/brands/ebara.webp' },
-      { name: 'Shimizu', logo: '/brands/shimizu.webp' },
-      { name: 'Tsurumi', logo: '/brands/tsurumi.webp' },
-      { name: 'KSB', logo: '/brands/ksb.webp' },
-    ],
-  },
-  {
-    id: 'safety',
-    title: 'Alat Safety (K3)',
-    gridCols: 'lg:grid-cols-6',
-    brands: [
-      { name: '3M', logo: '/brands/3m.webp' },
-      { name: 'Honeywell', logo: '/brands/honeywell.webp' },
-      { name: 'Krisbow', logo: '/brands/krisbow.webp' },
-      { name: "King's", logo: '/brands/kings.webp' },
-      { name: 'Dräger', logo: '/brands/drager.webp' },
-      { name: 'MSA', logo: '/brands/msa.webp' },
-    ],
-  },
-  {
-    id: 'electrical',
-    title: 'Material Elektrikal',
-    gridCols: 'lg:grid-cols-6',
-    brands: [
-      { name: 'Schneider Electric', logo: '/brands/schneider-electric.webp' },
-      { name: 'ABB', logo: '/brands/abb.webp' },
-      { name: 'Siemens', logo: '/brands/siemens.webp' },
-      { name: 'Legrand', logo: '/brands/legrand.webp' },
-      { name: 'Mitsubishi Electric', logo: '/brands/mitsubishi-electric.webp' },
-      { name: 'Panasonic', logo: '/brands/panasonic-electrical.webp' },
-    ],
-  },
-]
-
-const alatUkurBrands = [
-  { name: 'Sanwa', logo: '/brands/sanwa.webp' },
-  { name: 'Hioki', logo: '/brands/hioki.webp' },
-  { name: 'SEW', logo: '/brands/sew.webp' },
-  { name: 'Lutron', logo: '/brands/lutron.webp' },
-  { name: 'Hozan', logo: '/brands/hozan.webp' },
-  { name: 'Goot', logo: '/brands/goot.webp' },
-  { name: 'Appa', logo: '/brands/appa.webp' },
-  { name: 'Sanfix', logo: '/brands/sanfix.webp' },
-  { name: 'Owon', logo: '/brands/owon.webp' },
-]
+import { Header, Footer, FloatingWhatsApp, BrandMarquee } from '@/components/ui'
+import { brandCategories } from '@/lib/brands'
 
 export default function BrandPage() {
   const [activeTab, setActiveTab] = useState<string>('all')
 
-  const displayedCategories =
-    activeTab === 'all'
-      ? otherCategories
-      : otherCategories.filter((cat) => cat.id === activeTab)
+  const alatUkurCategory = brandCategories.find(c => c.id === 'alat-ukur')
+  const otherCategories = brandCategories.filter(c => c.id !== 'alat-ukur')
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -128,7 +57,7 @@ export default function BrandPage() {
                 marginBottom: '24px',
               }}
             >
-              Kami menyediakan produk asli dan bergaransi resmi dari brand ternama dunia untuk memastikan keandalan sistem Anda. Lebih dari 30 brand partner dalam 6 kategori produk.
+              Kami menyediakan produk asli dan bergaransi resmi dari brand ternama dunia untuk memastikan keandalan sistem Anda. Lebih dari 30 brand partner dalam berbagai kategori produk.
             </p>
           </div>
         </div>
@@ -197,6 +126,7 @@ export default function BrandPage() {
             <div
               style={{
                 display: 'flex',
+                flexWrap: 'nowrap',
                 gap: '48px',
                 alignItems: 'center',
                 justifyContent: 'flex-start',
@@ -207,7 +137,7 @@ export default function BrandPage() {
                 WebkitOverflowScrolling: 'touch',
               }}
             >
-              {[...alatUkurBrands, ...alatUkurBrands].map((brand, idx) => (
+              {alatUkurCategory && [...alatUkurCategory.brands, ...alatUkurCategory.brands].map((brand, idx) => (
                 <div
                   key={`${brand.name}-${idx}`}
                   style={{
@@ -222,7 +152,7 @@ export default function BrandPage() {
                     <img
                       src={brand.logo}
                       alt={brand.name}
-                      style={{ maxHeight: '40px', maxWidth: '100%', objectFit: 'contain' }}
+                      style={{ maxHeight: '56px', maxWidth: '100%', objectFit: 'contain' }}
                       onError={(e) => {
                         e.currentTarget.style.display = 'none'
                       }}
@@ -235,7 +165,7 @@ export default function BrandPage() {
         </div>
       </section>
 
-      {/* Other Categories Grid */}
+      {/* Other Categories - Marquee per Category */}
       <section
         id="brand-other"
         className="section-py"
@@ -280,46 +210,14 @@ export default function BrandPage() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-8">
-            {displayedCategories.map((cat) => (
+          <div className="flex flex-col gap-12">
+            {otherCategories.map((cat) => (
               <div key={cat.id}>
-                <h3
-                  style={{
-                    fontSize: '1.125rem',
-                    fontWeight: 700,
-                    color: 'var(--navy)',
-                    marginBottom: '16px',
-                  }}
-                >
-                  {cat.title}
-                </h3>
-                <div className={`grid grid-cols-2 sm:grid-cols-3 ${cat.gridCols} gap-4 max-w-[720px]`}>
-                  {cat.brands.map((brand, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        background: '#fff',
-                        border: '1px solid var(--border)',
-                        borderRadius: 'var(--radius-lg)',
-                        height: '72px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '16px',
-                        transition: 'border-color .2s ease, box-shadow .2s ease',
-                      }}
-                    >
-                      <img
-                        src={brand.logo}
-                        alt={brand.name}
-                        style={{ maxHeight: '32px', maxWidth: '100%', objectFit: 'contain' }}
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
+                <BrandMarquee
+                  title={cat.title}
+                  brands={cat.brands}
+                  visible={activeTab === 'all' || activeTab === cat.id}
+                />
               </div>
             ))}
           </div>

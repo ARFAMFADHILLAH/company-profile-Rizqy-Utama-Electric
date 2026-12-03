@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Quote, Star } from 'lucide-react'
 
 type Review = {
@@ -69,19 +69,20 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
 }
 
 export function Testimoni() {
-  const [userReviews, setUserReviews] = useState<Review[]>([])
+  const [userReviews, setUserReviews] = useState<Review[]>(() => {
+    if (typeof window === 'undefined') return []
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      return raw ? JSON.parse(raw) : []
+    } catch {
+      return []
+    }
+  })
   const [name, setName] = useState('')
   const [role, setRole] = useState('')
   const [rating, setRating] = useState(5)
   const [text, setText] = useState('')
   const [submitted, setSubmitted] = useState(false)
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) setUserReviews(JSON.parse(raw))
-    } catch {}
-  }, [])
 
   const allReviews = useMemo(() => [...userReviews, ...seedReviews], [userReviews])
 

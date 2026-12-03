@@ -1,30 +1,23 @@
 import type { Metadata } from 'next'
-import localFont from 'next/font/local'
+import { Barlow, Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = localFont({
-  src: [
-    { path: '../public/fonts/Inter-Regular.ttf', weight: '400' },
-    { path: '../public/fonts/Inter-Medium.ttf', weight: '500' },
-    { path: '../public/fonts/Inter-SemiBold.ttf', weight: '600' },
-    { path: '../public/fonts/Inter-Bold.ttf', weight: '700' },
-  ],
+const barlow = Barlow({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-barlow',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
 })
 
-const jetbrainsMono = localFont({
-  src: [
-    { path: '../public/fonts/JetBrainsMono-Regular.ttf', weight: '400' },
-    { path: '../public/fonts/JetBrainsMono-Medium.ttf', weight: '500' },
-  ],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'Rizqy Utama Electric - Kontraktor & Supplier Elektrikal',
-  description: 'Pusat layanan kontraktor elektrikal, panel maker, dan supplier alat listrik, AC, pompa, water heater, dan alat safety terpercaya.',
+  title: 'Rizqy Utama Electric - Panel, Instalasi & Alat Listrik',
+  description: 'Kontraktor panel listrik, instalasi, maintenance, dan supplier alat listrik untuk kebutuhan industri dan komersial di Jakarta dan Bekasi.',
   icons: {
     icon: '/logo/circle-logo-rizqyutama.png',
     shortcut: '/logo/circle-logo-rizqyutama.png',
@@ -38,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-white text-[#0B1A33] antialiased selection:bg-navy-200 selection:text-navy-900">
+    <html lang="id" className={`${barlow.variable} ${inter.variable}`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

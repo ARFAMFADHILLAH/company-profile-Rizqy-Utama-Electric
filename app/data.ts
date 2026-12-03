@@ -1,14 +1,17 @@
 'Id: package name verified'
+import { CONTACT, WHATSAPP_URL } from '@/lib/contact'
+
 export const companyInfo = {
   name: 'Rizqy Utama Electric',
-  tagline: 'Solusi Profesional Kontraktor Elektrikal & Supplier Alat Listrik Terpercaya',
-  phone: '+62 812-3456-7890',
-  whatsappUrl: 'https://wa.me/6281234567890?text=Halo%20Rizqy%20Utama%20Electric,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20elektrikal.',
-  email: 'info@rizqyutamaelectric.com',
+  tagline: 'Panel listrik, instalasi, dan perlengkapan industri.',
+  phone: CONTACT.phoneDisplay,
+  whatsappUrl: WHATSAPP_URL,
+  email: CONTACT.email,
+  founded: '2019',
   workshops: [
     {
       city: 'Jakarta',
-      address: 'Jl. Glodok Jaya No.3 1, RT.1/RW.6, Mangga Besar, Kota Jakarta Barat, DKI Jakarta 11180',
+      address: 'Jl. Glodok Jaya No. 3, RT.1/RW.6, Mangga Besar, Kota Jakarta Barat, DKI Jakarta 11180',
       mapUrl: 'https://maps.google.com/?q=Jl.+Glodok+Jaya+No.3+Jakarta+Barat'
     },
     {
@@ -23,39 +26,44 @@ export const companyInfo = {
 export const services = [
   {
     title: 'Panel Maker',
-    description: 'Pembuatan dan perakitan Panel Listrik (MDB, LVMDP, Sub-Distribution, Capacitor Bank) sesuai standar PLN & IEC.',
+    description: 'Perakitan panel MDB, LVMDP, sub-distribution, dan capacitor bank sesuai gambar kerja dan standar IEC.',
     icon: 'Cpu'
   },
   {
     title: 'Instalasi Listrik',
-    description: 'Pemasangan instalasi tenaga & penerangan untuk gedung komersial, pabrik, perumahan, dan fasilitas umum.',
+    description: 'Pemasangan instalasi tenaga dan penerangan untuk gedung komersial, pabrik, dan fasilitas umum.',
     icon: 'Zap'
   },
   {
     title: 'Maintenance & Troubleshooting',
-    description: 'Perawatan berkala, perbaikan gangguan kelistrikan, dan audit kelayakan instalasi listrik secara profesional.',
+    description: 'Perawatan berkala, pencarian gangguan, dan audit kelayakan instalasi listrik.',
     icon: 'Wrench'
+  },
+  {
+    title: 'Supplier Alat Listrik',
+    description: 'Pengadaan alat ukur, material elektrikal, AC, pompa, water heater, dan alat safety dari merek yang tersedia.',
+    icon: 'Package'
   }
 ]
 
 export const categories = [
   {
     slug: 'ac',
-    title: 'AC (Air Conditioner)',
+    title: 'Air Conditioner',
     description: 'Pengadaan & instalasi AC Split, Cassette, Standing Floor, hingga VRV untuk gedung & industri.',
     icon: 'Wind',
     image: '/images/produk/ac.jpg'
   },
   {
     slug: 'alat-ukur',
-    title: 'Alat Ukur Listrik',
+    title: 'Alat Ukur',
     description: 'Multimeter, Clamp Meter, Insulation Tester, Earth Tester, dan alat ukur presisi tinggi lainnya.',
     icon: 'Activity',
     image: '/images/produk/alat-ukur.jpg'
   },
   {
     slug: 'pompa',
-    title: 'Pompa Air & Industri',
+    title: 'Pompa Air',
     description: 'Water pump, booster pump, submersible pump untuk kebutuhan rumah tangga hingga pabrik skala besar.',
     icon: 'Droplet',
     image: '/images/produk/pompa.jpg'
@@ -69,14 +77,14 @@ export const categories = [
   },
   {
     slug: 'safety',
-    title: 'Alat Safety (APD)',
+    title: 'Alat Safety (K3)',
     description: 'Safety helmet, safety shoes, kacamata pelindung, body harness, sarung tangan isolasi, dan rompi keselamatan.',
     icon: 'ShieldAlert',
     image: '/images/produk/safety.jpg'
   },
   {
     slug: 'material-elektrikal',
-    title: 'Material Elektrikal Umum',
+    title: 'Material Elektrikal',
     description: 'Kabel (NYM, NYY, NYYHY), MCB, MCCB, Contactor, Trafo, Box Panel, dan aksesoris instalasi lengkap.',
     icon: 'Layers',
     image: '/images/produk/material-elektrikal.jpg'
@@ -84,15 +92,15 @@ export const categories = [
 ]
 
 export const measuringBrands = [
-  { name: 'Sanwa', logo: '/alatukur/sanwa.webp' },
-  { name: 'Hioki', logo: '/alatukur/hioki.webp' },
-  { name: 'SEW', logo: '/alatukur/sew.webp' },
-  { name: 'Lutron', logo: '/alatukur/lutron.webp' },
-  { name: 'Hozan', logo: '/alatukur/hozan.webp' },
-  { name: 'Goot', logo: '/alatukur/goot.webp' },
-  { name: 'Appa', logo: '/alatukur/appa.webp' },
-  { name: 'Sanfix', logo: '/alatukur/sanfix.webp' },
-  { name: 'Owon', logo: '/alatukur/owon.webp' }
+  { name: 'Sanwa', logo: '/brands/sanwa.webp' },
+  { name: 'Hioki', logo: '/brands/hioki.webp' },
+  { name: 'SEW', logo: '/brands/sew.webp' },
+  { name: 'Lutron', logo: '/brands/lutron.webp' },
+  { name: 'Hozan', logo: '/brands/hozan.webp' },
+  { name: 'Goot', logo: '/brands/goot.webp' },
+  { name: 'Appa', logo: '/brands/appa.webp' },
+  { name: 'Sanfix', logo: '/brands/sanfix.webp' },
+  { name: 'Owon', logo: '/brands/owon.webp' }
 ]
 
 export const acBrands = [
@@ -111,54 +119,42 @@ export const electricalBrands = [
   'Schneider Electric', 'ABB', 'Siemens', 'Legrand', 'Mitsubishi Electric', 'Panasonic'
 ]
 
-// Category config for homepage - 6 categories matching data.ts categories
+// Category config for the product catalogue.
 export const categoryConfig = [
   {
     title: 'Alat Ukur',
     icon: 'Activity',
     desc: 'Multimeter, clamp meter, thermometer infrared, pressure gauge, flowmeter, level meter',
-    color: '#1E5AA8',
-    tint: '#E5EEF9',
     image: '/images/produk/alat-ukur.jpg'
   },
   {
     title: 'Air Conditioner',
     icon: 'Wind',
     desc: 'AC split, AC cassette, AC standing floor, VRF, inverter, spare part & freon',
-    color: '#00A3C4',
-    tint: '#E0F6FA',
     image: '/images/produk/ac.jpg'
   },
   {
     title: 'Pompa Air',
     icon: 'Droplet',
     desc: 'Pompa celup, jet pump, booster, transfer pump, submersible, pompa industri',
-    color: '#2F80ED',
-    tint: '#E6F0FD',
     image: '/images/produk/pompa.jpg'
   },
   {
     title: 'Water Heater',
     icon: 'Flame',
-    desc: 'Pemanas air elektrik, solar water heater, gas water heater berkualitas aman & tahan lama',
-    color: '#E8590C',
-    tint: '#FDEBDD',
+    desc: 'Pemanas air elektrik, solar water heater, gas water heater',
     image: '/images/produk/water-heater.jpg'
   },
   {
     title: 'Alat Safety (K3)',
     icon: 'ShieldAlert',
     desc: 'Helm, sepatu safety, sarung tangan, safety harness, APAR, masker & kacamata',
-    color: '#FFC20E',
-    tint: '#FFF6D6',
     image: '/images/produk/safety.jpg'
   },
   {
     title: 'Material Elektrikal',
     icon: 'Layers',
-    desc: 'Kabel (NYM, NYY, NYYHY), MCB, MCCB, Contactor, Trafo, Box Panel, aksesoris lengkap',
-    color: '#5B6B82',
-    tint: '#E8EDF4',
+    desc: 'Kabel (NYM, NYY, NYYHY), MCB, MCCB, contactor, trafo, box panel, aksesoris',
     image: '/images/produk/material-elektrikal.jpg'
   }
 ]
@@ -217,8 +213,8 @@ export const industries = [
 
 // Marketplace config
 export const marketplaces = [
-  { id: 'tokopedia', name: 'Tokopedia', url: 'https://www.tokopedia.com/rizqyutamaelectric', icon: '/logo/tokopedia.svg' },
-  { id: 'shopee', name: 'Shopee', url: 'https://shopee.co.id/rizqyutamaelectric', icon: '/logo/shopee.svg' },
-  { id: 'tiktokshop', name: 'TikTok Shop', url: 'https://www.tiktok.com/@rizqyutamaelectric', icon: '/logo/tiktokshop.svg' },
-  { id: 'blibli', name: 'Blibli', url: 'https://www.blibli.com/merchant/rizqyutamaelectric', icon: '/logo/blibli.svg' },
+  { id: 'tokopedia', name: 'Tokopedia', url: 'https://www.tokopedia.com/rizqyutamaelectric' },
+  { id: 'shopee', name: 'Shopee', url: 'https://shopee.co.id/rizqyutamaelectric' },
+  { id: 'tiktokshop', name: 'TikTok Shop', url: 'https://www.tiktok.com/@rizqyutamaelectric' },
+  { id: 'blibli', name: 'Blibli', url: 'https://www.blibli.com/merchant/rizqyutamaelectric' },
 ]
