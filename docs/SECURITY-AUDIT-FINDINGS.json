@@ -1,0 +1,39 @@
+{
+  "run_id": "run-1",
+  "repo": "company-profile-Rizqy-Utama-Electric",
+  "source_ref": "HEAD (ce51218)",
+  "profile": "standard",
+  "timestamp": "2026-12-03T12:00:00Z",
+  "summary": {
+    "total_units": 6,
+    "confirmed": 0,
+    "needs_validation": 1,
+    "rejected": 5,
+    "blocked": 0,
+    "deferred": 0
+  },
+  "findings": [
+    {
+      "fingerprint": "google-maps-iframe-sandbox-missing",
+      "unit_id": "google-maps-iframe",
+      "severity": "low",
+      "status": "needs_validation",
+      "title": "Google Maps iframe missing sandbox attribute for defense-in-depth",
+      "description": "The Google Maps embed iframe in app/kontak/page.tsx lacks a sandbox attribute. While Google Maps is a trusted first-party and the embed URL is a constant, adding sandbox provides defense-in-depth.",
+      "evidence": {
+        "files": ["app/kontak/page.tsx:181-190"],
+        "code_snippet": "<iframe\n  src={companyInfo.workshops[0].mapUrl + '&output=embed'}\n  width=\"100%\"\n  height=\"100%\"\n  style={{ border: 'none', borderTop: '1px solid var(--border)' }}\n  allowFullScreen\n  loading=\"lazy\"\n  referrerPolicy=\"no-referrer-when-downgrade\"\n  title=\"Lokasi Jakarta - Rizqy Utama Electric\"\n/>"
+      },
+      "recommendation": "Evaluate adding sandbox='allow-scripts allow-same-origin allow-popups allow-forms' if it does not break Google Maps functionality. Verify that Maps embed URL remains a constant.",
+      "validation_plan": "Owner to test map functionality with sandbox attribute on staging. If broken, document as accepted risk with justification."
+    }
+  ],
+  "coverage": {
+    "client-contact-form": "rejected - no innerHTML, no server submit, React escaping",
+    "external-links": "rejected - constants only, noopener noreferrer present",
+    "google-maps-iframe": "needs_validation - sandbox missing, trusted source, constant URL",
+    "static-assets": "rejected - no path traversal vectors found",
+    "client-navigation": "rejected - hash anchors only, no open redirect",
+    "build-config": "rejected - static export, no server secrets"
+  }
+}

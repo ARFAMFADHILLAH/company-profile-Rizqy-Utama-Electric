@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Barlow, Inter } from 'next/font/google'
 import './globals.css'
+import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider'
 
 const barlow = Barlow({
   subsets: ['latin'],
@@ -33,7 +34,9 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${barlow.variable} ${inter.variable}`}>
       <body className="antialiased">
-        {children}
+        <SmoothScrollProvider>
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   )

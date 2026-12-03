@@ -1,3 +1,5 @@
+export { SmoothScrollProvider } from './SmoothScrollProvider'
+export { ScrollReveal } from './ScrollReveal'
 export { ImageSlot } from './ImageSlot'
 export { SectionTitle } from './SectionTitle'
 export { DataTable } from './DataTable'

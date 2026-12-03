@@ -10,6 +10,7 @@ import {
   Footer,
   FloatingWhatsApp,
   KeunggulanGrid,
+  ScrollReveal,
 } from '@/components/ui'
 
 export default function TentangPage() {
@@ -25,23 +26,29 @@ export default function TentangPage() {
       }}>
         <div className="container-main">
           <div style={{ maxWidth: '800px' }}>
-            <span className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', marginBottom: '16px' }}>
-              <BadgeCheck className="w-4 h-4" />
-              Tentang Kami
-            </span>
-            <h1 style={{
-              fontFamily: 'var(--font-inter), system-ui, sans-serif',
-              fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-              fontWeight: 800,
-              lineHeight: 1.1,
-              color: 'var(--navy)',
-              marginBottom: '24px',
-            }}>
-              Toko industrial supply sejak 2019
-            </h1>
-            <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px', marginBottom: '32px' }}>
-              Berdiri sejak September 2019, <strong style={{ color: 'var(--navy)' }}>{companyInfo.name}</strong> menjual produk MRO, alat safety, perkakas, alat ukur, AC, dan peralatan rumah tangga untuk pelanggan di Jakarta, Bekasi, dan seluruh Indonesia.
-            </p>
+            <ScrollReveal delay={0.1} direction="up" distance={20}>
+              <span className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', marginBottom: '16px' }}>
+                <BadgeCheck className="w-4 h-4" />
+                Tentang Kami
+              </span>
+            </ScrollReveal>
+            <ScrollReveal delay={0.2} direction="up" distance={20}>
+              <h1 style={{
+                fontFamily: 'var(--font-inter), system-ui, sans-serif',
+                fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+                fontWeight: 800,
+                lineHeight: 1.1,
+                color: 'var(--navy)',
+                marginBottom: '24px',
+              }}>
+                Toko industrial supply sejak 2019
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal delay={0.3} direction="up" distance={20}>
+              <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px', marginBottom: '32px' }}>
+                Berdiri sejak September 2019, <strong style={{ color: 'var(--navy)' }}>{companyInfo.name}</strong> menjual produk MRO, alat safety, perkakas, alat ukur, AC, dan peralatan rumah tangga untuk pelanggan di Jakarta, Bekasi, dan seluruh Indonesia.
+              </p>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -49,21 +56,25 @@ export default function TentangPage() {
       {/* Profil Perusahaan */}
       <section className="section-py" style={{ background: 'var(--white)' }}>
         <div className="container-main">
-          <SectionTitle
-            eyebrow="PROFIL PERUSAHAAN"
-            title="Produk industri dan alat listrik dalam satu toko"
-            subtitle="Kami menyediakan produk untuk kebutuhan operasional dan perawatan, serta layanan servis untuk produk yang tersedia."
-          />
+          <ScrollReveal delay={0.1} direction="up" distance={20}>
+            <SectionTitle
+              eyebrow="PROFIL PERUSAHAAN"
+              title="Produk industri dan alat listrik dalam satu toko"
+              subtitle="Kami menyediakan produk untuk kebutuhan operasional dan perawatan, serta layanan servis untuk produk yang tersedia."
+            />
+          </ScrollReveal>
           <div className="grid-1-2" style={{ marginTop: '48px', gap: '48px' }}>
-            <div>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '16px' }}>
-                Kami menyediakan produk MRO, alat keselamatan dan K3, perkakas tangan dan listrik, alat kebersihan, alat ukur dan analisa listrik, AC, pompa air, water heater, hingga peralatan rumah tangga.
-              </p>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '24px' }}>
-                Pelanggan dapat membeli melalui marketplace resmi atau menghubungi tim kami untuk penawaran. Kami juga melayani servis produk sesuai jenis dan ketersediaan suku cadang.
-              </p>
-            </div>
-            <div>
+            <ScrollReveal delay={0.2} direction="right" distance={30}>
+              <div>
+                <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '16px' }}>
+                  Kami menyediakan produk MRO, alat keselamatan dan K3, perkakas tangan dan listrik, alat kebersihan, alat ukur dan analisa listrik, AC, pompa air, water heater, hingga peralatan rumah tangga.
+                </p>
+                <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--body)', marginBottom: '24px' }}>
+                  Pelanggan dapat membeli melalui marketplace resmi atau menghubungi tim kami untuk penawaran. Kami juga melayani servis produk sesuai jenis dan ketersediaan suku cadang.
+                </p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={0.3} direction="left" distance={30}>
               <Image
                 src="/logo/logo-rizqyutama-with-slogan.jpeg"
                 alt="Rizqy Utama Electric"
@@ -71,7 +82,7 @@ export default function TentangPage() {
                 height={360}
                 className="home-about-image"
               />
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

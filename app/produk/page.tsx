@@ -10,6 +10,7 @@ import {
   Footer,
   FloatingWhatsApp,
   MarketplaceSection,
+  ScrollReveal,
 } from '@/components/ui'
 
 // Category data for product page with merk logos
@@ -82,65 +83,39 @@ export default function ProdukPage() {
         </div>
       </nav>
 
-      {/* Mobile Category Nav */}
-      <nav className="md:hidden sticky top-[108px] z-40 bg-white border-b border-line px-4 py-2" style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.04)' }}>
-        <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none', scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch' }}>
-          {productCategories.map((cat) => (
-            <button
-              key={cat.slug}
-              style={{
-                flex: '0 0 auto',
-                scrollSnapAlign: 'start',
-                padding: '8px 16px',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                color: activeCategory === cat.slug ? '#fff' : 'var(--navy)',
-                background: activeCategory === cat.slug ? 'var(--navy)' : 'var(--surface)',
-                border: '1px solid var(--border)',
-                borderRadius: '999px',
-                whiteSpace: 'nowrap',
-              }}
-              onClick={() => {
-                setActiveCategory(cat.slug)
-                const el = document.getElementById(cat.slug)
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }}
-            >
-              {cat.title}
-            </button>
-          ))}
-        </div>
-      </nav>
-
       {/* Hero Produk */}
       <section id="produk-hero" style={{ background: 'var(--white)', paddingTop: '160px', paddingBottom: '56px' }}>
         <div className="container-main">
           <div style={{ maxWidth: '720px' }}>
-            <h1 style={{
-              fontFamily: 'var(--font-inter), system-ui, sans-serif',
-              fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-              fontWeight: 800,
-              lineHeight: 1.1,
-              color: 'var(--navy)',
-              marginBottom: '16px',
-            }}>
-              Kategori Produk
-            </h1>
-            <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px' }}>
-              Produk dari brand untuk kebutuhan industri, komersial, dan residensial. Pilih kategori untuk melihat produk dan merek yang tersedia.
-            </p>
+            <ScrollReveal delay={0.1} direction="up" distance={20}>
+              <h1 style={{
+                fontFamily: 'var(--font-inter), system-ui, sans-serif',
+                fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+                fontWeight: 800,
+                lineHeight: 1.1,
+                color: 'var(--navy)',
+                marginBottom: '16px',
+              }}>
+                Kategori Produk
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal delay={0.2} direction="up" distance={20}>
+              <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px' }}>
+                Produk dari brand untuk kebutuhan industri, komersial, dan residensial. Pilih kategori untuk melihat produk dan merek yang tersedia.
+              </p>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* Category Sections */}
       {productCategories.map((cat, catIdx) => (
-        <section
-          key={cat.slug}
-          id={cat.slug}
-          className="section-py"
-          style={{ background: 'var(--white)' }}
-        >
+        <ScrollReveal key={cat.slug} delay={0.1 + catIdx * 0.1} direction="up" distance={20}>
+          <section
+            id={cat.slug}
+            className="section-py"
+            style={{ background: 'var(--white)' }}
+          >
           <div className="container-main">
             {/* Category Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '32px' }}>
@@ -202,33 +177,38 @@ export default function ProdukPage() {
             </div>
           </div>
         </section>
+      </ScrollReveal>
       ))}
 
       {/* Marketplace Section */}
-      <section id="marketplace" className="section-py" style={{ background: 'var(--white)' }}>
-        <div className="container-main">
-          <SectionTitle
-            eyebrow="BELANJA DI MARKETPLACE RESMI"
-            title="Transaksi Aman di Platform Favorit Anda"
-            subtitle="Produk tersedia di toko resmi kami di empat marketplace. Transaksi mengikuti ketentuan masing-masing platform."
-          />
-          <MarketplaceSection />
-        </div>
-      </section>
+      <ScrollReveal delay={0.2} direction="up" distance={20}>
+        <section id="marketplace" className="section-py" style={{ background: 'var(--white)' }}>
+          <div className="container-main">
+            <SectionTitle
+              eyebrow="BELANJA DI MARKETPLACE RESMI"
+              title="Transaksi Aman di Platform Favorit Anda"
+              subtitle="Produk tersedia di toko resmi kami di empat marketplace. Transaksi mengikuti ketentuan masing-masing platform."
+            />
+            <MarketplaceSection />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* CTA WhatsApp */}
-      <section id="cta-whatsapp" style={{ background: 'var(--navy)', position: 'relative', overflow: 'hidden', paddingTop: '64px', paddingBottom: '64px', color: '#fff' }}>
-        <div className="container-main relative z-10 text-center">
-          <h2 style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 700, marginBottom: '16px' }}>Butuh Konsultasi Cepat?</h2>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.125rem', marginBottom: '32px', maxWidth: '480px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.6 }}>
-            Tim kami siap membantu via WhatsApp. Balasan cepat, gratis konsultasi awal.
-          </p>
-          <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-accent" style={{ fontSize: '1rem', padding: '14px 32px', color: '#fff', gap: '8px' }}>
-            <MessageCircle className="w-5 h-5" />
-            Chat WhatsApp Sekarang
-          </a>
-        </div>
-      </section>
+      <ScrollReveal delay={0.3} direction="up" distance={20}>
+        <section id="cta-whatsapp" style={{ background: 'var(--navy)', position: 'relative', overflow: 'hidden', paddingTop: '64px', paddingBottom: '64px', color: '#fff' }}>
+          <div className="container-main relative z-10 text-center">
+            <h2 style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif', fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 700, marginBottom: '16px' }}>Butuh Konsultasi Cepat?</h2>
+            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.125rem', marginBottom: '32px', maxWidth: '480px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.6 }}>
+              Tim kami siap membantu via WhatsApp. Balasan cepat, gratis konsultasi awal.
+            </p>
+            <a href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-accent" style={{ fontSize: '1rem', padding: '14px 32px', color: '#fff', gap: '8px' }}>
+              <MessageCircle className="w-5 h-5" />
+              Chat WhatsApp Sekarang
+            </a>
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Footer */}
       <Footer />

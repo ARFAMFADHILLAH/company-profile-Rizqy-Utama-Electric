@@ -9,6 +9,7 @@ import {
   Header,
   Footer,
   FloatingWhatsApp,
+  ScrollReveal,
 } from '@/components/ui'
 
 export default function KontakPage() {
@@ -28,7 +29,8 @@ export default function KontakPage() {
       <Header />
 
       {/* Hero Kontak */}
-      <section id="kontak-hero" style={{
+      <ScrollReveal delay={0.1} direction="up" distance={20}>
+        <section id="kontak-hero" style={{
         background: 'var(--surface)',
         paddingTop: '160px',
         paddingBottom: '96px',
@@ -63,9 +65,11 @@ export default function KontakPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Split Contact Form + Photo */}
-      <section id="kontak" className="section-py" style={{ background: 'var(--white)' }}>
+      <ScrollReveal delay={0.2} direction="up" distance={20}>
+        <section id="kontak" className="section-py" style={{ background: 'var(--white)' }}>
         <div className="container-main">
           <div className="grid-1-2" style={{ gap: '2rem', alignItems: 'stretch' }}>
             {/* Photo Left */}
@@ -189,35 +193,38 @@ export default function KontakPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Additional Info Section */}
-      <section className="section-py" style={{ background: 'var(--surface)' }}>
-        <div className="container-main">
-          <SectionTitle
-            eyebrow="INFORMASI TAMBAHAN"
-            title="Bantuan produk dan servis"
-            subtitle="Kami membantu kebutuhan produk, penawaran, garansi, dan servis untuk produk yang tersedia."
-          />
-          <div className="grid-1-2-3" style={{ marginTop: '48px' }}>
-            {[
-              { icon: MessageCircle, title: 'Konsultasi Produk', desc: 'Diskusi kebutuhan produk dan bantuan pemilihan jenis yang sesuai.' },
-              { icon: Store, title: 'Pembelian via Marketplace', desc: 'Toko resmi tersedia di Tokopedia, Shopee, TikTok Shop, dan Blibli.' },
-              { icon: FileText, title: 'Penawaran Harga', desc: 'Kirim daftar kebutuhan untuk mendapatkan informasi harga dan ketersediaan.' },
-              { icon: ShieldCheck, title: 'Informasi Garansi', desc: 'Tanyakan masa dan ketentuan garansi untuk produk yang Anda pilih.' },
-              { icon: Wrench, title: 'Servis Produk', desc: 'Tanyakan jenis servis dan ketersediaan suku cadang untuk produk Anda.' },
-              { icon: Truck, title: 'Bantuan Pesanan', desc: 'Bantuan untuk pertanyaan seputar pesanan dan pengiriman.' },
-            ].map((item, idx) => (
-              <div key={idx} style={{ padding: '24px', background: '#fff', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', transition: 'box-shadow .2s, border-color .2s, transform .2s', display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--orange)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                  <item.icon className="w-6 h-6" style={{ color: '#fff' }} />
+      <ScrollReveal delay={0.3} direction="up" distance={20}>
+        <section className="section-py" style={{ background: 'var(--surface)' }}>
+          <div className="container-main">
+            <SectionTitle
+              eyebrow="INFORMASI TAMBAHAN"
+              title="Bantuan produk dan servis"
+              subtitle="Kami membantu kebutuhan produk, penawaran, garansi, dan servis untuk produk yang tersedia."
+            />
+            <div className="grid-1-2-3" style={{ marginTop: '48px' }}>
+              {[
+                { icon: MessageCircle, title: 'Konsultasi Produk', desc: 'Diskusi kebutuhan produk dan bantuan pemilihan jenis yang sesuai.' },
+                { icon: Store, title: 'Pembelian via Marketplace', desc: 'Toko resmi tersedia di Tokopedia, Shopee, TikTok Shop, dan Blibli.' },
+                { icon: FileText, title: 'Penawaran Harga', desc: 'Kirim daftar kebutuhan untuk mendapatkan informasi harga dan ketersediaan.' },
+                { icon: ShieldCheck, title: 'Informasi Garansi', desc: 'Tanyakan masa dan ketentuan garansi untuk produk yang Anda pilih.' },
+                { icon: Wrench, title: 'Servis Produk', desc: 'Tanyakan jenis servis dan ketersediaan suku cadang untuk produk Anda.' },
+                { icon: Truck, title: 'Bantuan Pesanan', desc: 'Bantuan untuk pertanyaan seputar pesanan dan pengiriman.' },
+              ].map((item, idx) => (
+                <div key={idx} style={{ padding: '24px', background: '#fff', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', transition: 'box-shadow .2s, border-color .2s, transform .2s', display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--orange)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+                    <item.icon className="w-6 h-6" style={{ color: '#fff' }} />
+                  </div>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '8px', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>{item.title}</h3>
+                  <p style={{ color: 'var(--body)', fontSize: '0.875rem', lineHeight: 1.6, flex: 1 }}>{item.desc}</p>
                 </div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '8px', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>{item.title}</h3>
-                <p style={{ color: 'var(--body)', fontSize: '0.875rem', lineHeight: 1.6, flex: 1 }}>{item.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       <Footer />
       <FloatingWhatsApp />

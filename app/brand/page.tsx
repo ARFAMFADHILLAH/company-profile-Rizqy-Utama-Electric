@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Header, Footer, FloatingWhatsApp, BrandMarquee } from '@/components/ui'
+import { Header, Footer, FloatingWhatsApp, BrandMarquee, ScrollReveal } from '@/components/ui'
 import { brandCategories } from '@/lib/brands'
 
 export default function BrandPage() {
@@ -26,49 +26,48 @@ export default function BrandPage() {
       >
         <div className="container-main">
           <div style={{ maxWidth: '800px' }}>
-            <span
-              className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold"
-              style={{
-                fontFamily: 'var(--font-inter), system-ui, sans-serif',
-                marginBottom: '16px',
-              }}
-            >
-              <span className="w-4 h-4">🏷️</span>
-              BRAND KAMI
-            </span>
-            <h1
-              style={{
-                fontFamily: 'var(--font-inter), system-ui, sans-serif',
-                fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-                fontWeight: 800,
-                lineHeight: 1.1,
-                color: 'var(--navy)',
-                marginBottom: '16px',
-              }}
-            >
-              Merek untuk kebutuhan industri dan rumah
-            </h1>
-            <p
-              style={{
-                fontSize: '1.0625rem',
-                lineHeight: 1.65,
-                color: 'var(--body)',
-                maxWidth: '600px',
-                marginBottom: '24px',
-              }}
-            >
-              Kami menyediakan produk dari merek yang tersedia untuk kebutuhan industri, bisnis, dan rumah. Pilih kategori untuk melihat merek yang kami sediakan.
-            </p>
+            <ScrollReveal delay={0.1} direction="up" distance={20}>
+              <span
+                className="inline-flex items-center gap-2 bg-orange-50 text-orange-text px-3 py-1 rounded-pill text-sm font-semibold"
+                style={{
+                  fontFamily: 'var(--font-inter), system-ui, sans-serif',
+                  marginBottom: '16px',
+                }}
+              >
+                <span className="w-4 h-4">🏷️</span>
+                BRAND KAMI
+              </span>
+            </ScrollReveal>
+            <ScrollReveal delay={0.2} direction="up" distance={20}>
+              <h1
+                style={{
+                  fontFamily: 'var(--font-inter), system-ui, sans-serif',
+                  fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.1,
+                  color: 'var(--navy)',
+                  marginBottom: '16px',
+                }}
+              >
+                Merek untuk kebutuhan industri dan rumah
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal delay={0.3} direction="up" distance={20}>
+              <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--body)', maxWidth: '600px', marginBottom: '24px' }}>
+                Kami menyediakan produk dari merek yang tersedia untuk kebutuhan industri, bisnis, dan rumah. Pilih kategori untuk melihat merek yang kami sediakan.
+              </p>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* Alat Ukur Carousel */}
-      <section
-        id="brand-alat-ukur"
-        className="section-py"
-        style={{ background: 'var(--white)' }}
-      >
+      <ScrollReveal delay={0.2} direction="up" distance={20}>
+        <section
+          id="brand-alat-ukur"
+          className="section-py"
+          style={{ background: 'var(--white)' }}
+        >
         <div className="container-main">
           <div
             style={{
@@ -166,9 +165,11 @@ export default function BrandPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Other Categories - Marquee per Category */}
-      <section
+      <ScrollReveal delay={0.3} direction="up" distance={20}>
+        <section
         id="brand-other"
         className="section-py"
         style={{ background: 'var(--surface)' }}
@@ -225,6 +226,7 @@ export default function BrandPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       <Footer />
       <FloatingWhatsApp />
