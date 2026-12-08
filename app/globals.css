@@ -74,7 +74,7 @@
   .nav-link:hover::after { transform: scaleX(1); }
   .nav-actions { display: flex; align-items: center; gap: .75rem; }
   .nav-actions .btn-primary { color: var(--white); }
-  .nav-wa { border-radius: 999px; }
+  .nav-wa { border-radius: 999px !important; padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
 
   .mobile-bottom-nav { display: none; }
   @media (max-width: 1023px){
