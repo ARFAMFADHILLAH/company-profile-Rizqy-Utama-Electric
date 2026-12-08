@@ -357,7 +357,7 @@ section[id] { scroll-margin-top: 88px; }
 .home-brand-logo:hover { transform: scale(1.05); filter: brightness(1.1); }
 .home-hero-image { transition: transform .4s ease; }
 .home-hero-image:hover { transform: scale(1.02); }
-.home-about-stamp { position: absolute; left: -36px; bottom: -48px; display: flex; flex-direction: column; justify-content: flex-end; width: 122px; height: 122px; padding: 14px; background: var(--accent); color: var(--white); }
+.home-about-stamp { position: absolute; left: -36px; bottom: -64px; display: flex; flex-direction: column; justify-content: flex-end; width: 122px; height: 122px; padding: 14px; background: var(--accent); color: var(--white); }
 .home-about-stamp span { font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .home-about-stamp strong { font-family: var(--font-barlow), sans-serif; font-size: 2.2rem; font-weight: 800; line-height: 1; }
 
@@ -476,7 +476,7 @@ section[id] { scroll-margin-top: 88px; }
   .home-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-service-card { min-height: 0; }
   .home-about-media { aspect-ratio: 3 / 2; }
-  .home-about-stamp { left: 24px; bottom: 12px; width: 100px; height: 100px; }
+  .home-about-stamp { left: 24px; bottom: 4px; width: 100px; height: 100px; }
   .home-project-card:first-child .home-project-media, .home-project-media { min-height: 220px; }
   .home-step { grid-template-columns: 42px minmax(0,1fr); gap: 14px; }
   .home-step:not(:last-child)::before { left: 21px; }
